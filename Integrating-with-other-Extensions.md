@@ -17,6 +17,8 @@ public interface IStartPageExtension {
 
 By default, only one instance of a view can be added to StartPage. In this case, `instanceId` can be ignored. If a view is specifically indicating that multiple instances of it can be added, `instanceId` can be used to manage them. The `instanceId` is a random `Guid` that is generated for each view when `GetStartPageView(string viewId, Guid instanceId)` is called for a newly added view. This id is stored and re-used when the view is loaded the next time.
 
+Examples for [GetAvailableStartPageViews()](https://github.com/felixkmh/StartPage-for-Playnite/blob/7db24ccec9bc7121fd4e7f8d58f07747b08a17a4/source/StartPage/LandingPageExtension.cs#L392-L439), [GetStartPageView()](https://github.com/felixkmh/StartPage-for-Playnite/blob/7db24ccec9bc7121fd4e7f8d58f07747b08a17a4/source/StartPage/LandingPageExtension.cs#L441-L503) and [GetStartPageSettingsView()](https://github.com/felixkmh/StartPage-for-Playnite/blob/7db24ccec9bc7121fd4e7f8d58f07747b08a17a4/source/StartPage/LandingPageExtension.cs#L505-L512).
+
 ## StartPageExtensionArgs
 
 ```csharp
