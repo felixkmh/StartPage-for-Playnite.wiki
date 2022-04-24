@@ -15,6 +15,8 @@ public interface IStartPageExtension {
 }
 ```
 
+By default, only one instance of a view can be added to StartPage. In this case, `instanceId` can be ignored. If a view is specifically indicating that multiple instances of it can be added, `instanceId` can be used to manage them. The `instanceId` is a random `Guid` that is generated for each view when `GetStartPageView(string viewId, Guid instanceId)` is called for a newly added view. This id is stored and re-used when the view is loaded the next time.
+
 ## StartPageExtensionArgs
 
 ```csharp
