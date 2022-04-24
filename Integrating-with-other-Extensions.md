@@ -1,0 +1,57 @@
+# IStartPageExtension
+
+To integrate an extension with StartPage, the plugin class that implements `Playnite.SDK.Plugins.GenericPlugin` needs to also implement `StartPage.SDK.IStartPageExtension` that is included in the StartPage.SDK.dll assembly.
+
+```csharp
+public interface IStartPageExtension {
+   // All views that you want to be available to StartPage.
+   StartPageExtensionArgs GetAvailableStartPageViews();
+   // Returns the actual view as a FrameworkElement.
+   object GetStartPageView(string viewId, Guid instanceId);
+   // If a view has its own settings, you can supply a settings view here.
+   Control GetStartPageViewSettings(string viewId, Guid instanceId);
+   // Called if a view is removed.
+   void OnViewRemoved(string viewId, Guid instanceId);
+}
+```
+
+## StartPageExtensionArgs
+
+```csharp
+public class StartPageExtensionArgs {
+   // The name of your extension. Is used as the header for the submenu that lists all available views.
+   public string ExtensionName { get; set; }
+   // List of arguments of available views.
+   public IEnumerable<StartPageViewArgsBase> Views { get; set; }
+}
+```
+
+### StartPageViewArgsBase
+
+```csharp
+public class StartPageViewArgsBase {
+   // Id for the view that uniquely identifies it within your extension.
+   public string ViewId { get; set; }
+   // Name for the view displayed in StartPage.
+   public string Name { get; set; }
+   // Optional description that will be displayed as a tooltip.
+   public string Description { get; set; }
+   // Indicates whether IStartPageExtension.GetStartPageViewSettings(string viewId, Guid instanceId)
+   // will return a settings view for the view with Id viewId. False by default.
+   public bool HasSettings { get; set; };
+   Indicates whether multiple instances of this view can be used at the same time. False by default.
+   public bool AllowMultipleInstances { get; set; };
+}
+```
+
+# IStartPageControl
+
+Optionally, views and/or their DataContext can implement `StartPage.SDK.IStartPageControl` to be notified when StartPage is opened and closed, or when the day changes.
+
+```csharp
+public interface IStartPageControl {
+   void OnStartPageOpened();
+   void OnStartPageClosed();
+   void OnDayChanged(DateTime newTime);
+}
+```
