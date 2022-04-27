@@ -43,7 +43,7 @@ public class StartPageViewArgsBase {
    // Indicates whether IStartPageExtension.GetStartPageViewSettings(string viewId, Guid instanceId)
    // will return a settings view for the view with Id viewId. False by default.
    public bool HasSettings { get; set; };
-   Indicates whether multiple instances of this view can be used at the same time. False by default.
+   // Indicates whether multiple instances of this view can be used at the same time. False by default.
    public bool AllowMultipleInstances { get; set; };
 }
 ```
