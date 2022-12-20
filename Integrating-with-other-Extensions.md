@@ -2,6 +2,8 @@
 
 To integrate an extension with StartPage, the plugin class that implements `Playnite.SDK.Plugins.GenericPlugin` needs to also implement `StartPage.SDK.IStartPageExtension` that is included in the [StartPage.SDK](https://www.nuget.org/packages/StartPage.SDK) package.
 
+The [StartPage.SDK.Async](https://www.nuget.org/packages/StartPage.SDK.Async) package includes the `IAsyncStartPageControl` interface a StartPage view can implement to react to events like initialization and StartPage closing/opening asynchronously.
+
 ```csharp
 public interface IStartPageExtension {
    // All views that you want to be available to StartPage.
