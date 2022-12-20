@@ -1,6 +1,6 @@
 # IStartPageExtension
 
-To integrate an extension with StartPage, the plugin class that implements `Playnite.SDK.Plugins.GenericPlugin` needs to also implement `StartPage.SDK.IStartPageExtension` that is included in the [StartPage.SDK](https://github.com/felixkmh/StartPage-for-Playnite/releases/download/v2.1.0/StartPage.SDK.zip) assembly.
+To integrate an extension with StartPage, the plugin class that implements `Playnite.SDK.Plugins.GenericPlugin` needs to also implement `StartPage.SDK.IStartPageExtension` that is included in the [StartPage.SDK](https://www.nuget.org/packages/StartPage.SDK) package.
 
 ```csharp
 public interface IStartPageExtension {
